@@ -1,0 +1,53 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: pf-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: personal_finance
+      POSTGRES_USER: ${DB_USERNAME:-pf_user}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-pf_dev_password}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME:-pf_user} -d personal_finance"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+    container_name: pf-backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/personal_finance
+      DB_USERNAME: ${DB_USERNAME:-pf_user}
+      DB_PASSWORD: ${DB_PASSWORD:-pf_dev_password}
+      APP_ADMIN_EMAIL: ${APP_ADMIN_EMAIL:-admin@local.test}
+      APP_ADMIN_PASSWORD: ${APP_ADMIN_PASSWORD:-change_me_local_password_123}
+      APP_ADMIN_NAME: ${APP_ADMIN_NAME:-Meu Controle}
+      APP_JWT_SECRET: ${APP_JWT_SECRET:-dev_only_secret_change_in_production_at_least_32_chars}
+      APP_COOKIE_SECURE: ${APP_COOKIE_SECURE:-false}
+      APP_ALLOWED_ORIGINS: ${APP_ALLOWED_ORIGINS:-http://localhost:4200,http://localhost:8080}
+      PORT: 8080
+    ports:
+      - "8080:8080"
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: pf-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "4200:80"
+
+volumes:
+  pg_data:

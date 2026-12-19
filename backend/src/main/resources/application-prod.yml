@@ -1,0 +1,8 @@
+spring:
+  jpa:
+    show-sql: false
+
+app:
+  security:
+    cookie-secure: ${APP_COOKIE_SECURE:true}
+    cookie-same-site: ${APP_COOKIE_SAME_SITE:None}

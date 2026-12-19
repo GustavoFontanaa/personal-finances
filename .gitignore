@@ -1,0 +1,35 @@
+# Environment & Secrets
+.env
+*.local
+*.pem
+*.key
+
+# Raw bank files (never commit!)
+*.ofx
+*.OFX
+*.pdf
+*.PDF
+*.csv
+!**/src/test/resources/**
+
+# Java / Maven
+backend/target/
+backend/data/
+backend/.mvn/
+*.class
+*.jar
+*.war
+*.mv.db
+*.trace.db
+
+# Node / Angular
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+
+# IDE / OS
+.idea/
+.vscode/
+*.iml
+Thumbs.db
+.DS_Store

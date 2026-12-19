@@ -1,0 +1,19 @@
+spring:
+  datasource:
+    url: jdbc:h2:file:./data/personal_finance_dev;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH
+    username: sa
+    password: ""
+    driver-class-name: org.h2.Driver
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+  flyway:
+    enabled: true
+
+app:
+  admin:
+    email: ${APP_ADMIN_EMAIL:admin@local.test}
+    password: ${APP_ADMIN_PASSWORD:Financas@2026!}
+    name: ${APP_ADMIN_NAME:Meu Controle}
+  security:
+    cookie-secure: false
+    cookie-same-site: Lax

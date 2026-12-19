@@ -1,0 +1,23 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:pf_test;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+    driver-class-name: org.h2.Driver
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+
+app:
+  admin:
+    email: test@local.test
+    password: TestPassword@2026!
+    name: Teste
+  security:
+    jwt-secret: test_only_secret_key_with_at_least_32_characters_long
+    cookie-secure: false
+    cookie-same-site: Lax
+    allowed-origins: http://localhost:4200
